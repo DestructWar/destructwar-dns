@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestructWar DNS</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand"><i data-icon="dns"></i><div>DNS <span>DestructWar</span></div></h1>
+  <nav class="nav" id="nav" role="tablist"><button role="tab" data-value="compare"><i data-icon="timer"></i>Compare</button><button role="tab" data-value="settings"><i data-icon="sliders"></i>Settings</button><button role="tab" data-value="cache"><i data-icon="database"></i>Cache</button></nav>
+  <div class="end"></div>
+</header>
+<main id="compare" class="compare">
+  <section class="pick"><h2>Servers to compare</h2><ul id="providers"></ul><form id="custom" class="row"><input class="input" id="custom-ip" placeholder="Other server IP" aria-label="Other server IP" autocomplete="off" spellcheck="false" maxlength="45"><button class="btn square" aria-label="Add server"><i data-icon="plus"></i></button></form><details><summary>Names used for the test</summary><textarea class="input" id="names" rows="8" spellcheck="false" aria-label="Names used for the test"></textarea></details><button class="btn primary" id="run"><i data-icon="play"></i>Start test</button><p class="small muted">The test sends ordinary DNS questions for these names to the selected servers and to nobody else.</p></section>
+  <section class="results"><div class="meter" id="progress" hidden><i></i></div><div class="empty" id="idle"><i data-icon="timer" class="xl"></i><h2>Find the fastest resolver from here</h2><p>Every server answers the same questions in turn. The result depends on your line, so run it on the network you actually use.</p></div><div id="table" hidden></div></section>
+</main>
+<main id="settings" class="page" hidden><div id="adapters"></div></main>
+<main id="cache" class="page" hidden><div class="row wrap"><label class="search grow"><span class="sr">Filter cache</span><i data-icon="search"></i><input class="input" id="cache-q" type="search" placeholder="Filter by name or address"></label><button class="btn" id="cache-load"><i data-icon="refresh"></i>Reload</button><button class="btn danger" id="cache-clear"><i data-icon="broom"></i>Clear cache</button></div><p class="small muted" id="cache-count" role="status"></p><div class="scroll"><table class="table"><thead><tr><th>Name</th><th>Type</th><th>Answer</th><th class="r">Time left</th></tr></thead><tbody id="cache-rows"></tbody></table></div></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

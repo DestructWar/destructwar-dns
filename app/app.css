@@ -1,0 +1,253 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.compare {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.pick ul {
+  display: grid;
+  gap: 2px;
+}
+.pick li .check {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  width: 100%;
+  padding: 7px 0;
+}
+.pick li small {
+  display: block;
+  color: var(--muted);
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+details textarea {
+  margin-top: 10px;
+}
+.results {
+  position: relative;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.results > .meter {
+  position: sticky;
+  top: 0;
+  border-radius: 0;
+  height: 3px;
+  flex: none;
+  z-index: 2;
+}
+.results > .meter i {
+  background: var(--accent);
+}
+.results .empty {
+  flex: 1;
+}
+.res {
+  display: grid;
+  grid-template-columns: 30px 172px minmax(120px, 1fr) repeat(3, 84px) 50px 54px;
+  gap: 18px;
+  align-items: center;
+  min-height: 72px;
+  padding: 10px 26px;
+  border-bottom: 1px solid #1c1c1c;
+}
+.res.head {
+  min-height: 42px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  z-index: 1;
+}
+.res .pos {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.res.best .pos {
+  color: #080808;
+  background: var(--accent);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.res small {
+  display: block;
+  color: var(--muted);
+}
+.res .track {
+  position: relative;
+  height: 26px;
+}
+.res .range {
+  position: absolute;
+  top: 11px;
+  height: 4px;
+  border-radius: 2px;
+  background: #3d3d3d;
+}
+.res .mid {
+  position: absolute;
+  top: 5px;
+  width: 4px;
+  height: 16px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: left 0.4s var(--ease);
+}
+.res.best .mid {
+  background: var(--accent);
+}
+.res .v {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.res .v.big {
+  font-size: 17px;
+  font-weight: 600;
+}
+.res .v.bad {
+  color: #ff8a8a;
+}
+.page {
+  flex: 1;
+  overflow: auto;
+  padding: 26px max(24px, calc((100vw - 1040px) / 2));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.adapter {
+  display: grid;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.adapter > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adapter h2 {
+  font-size: 18px;
+}
+.now {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.now dt {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.now dd {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.choices button {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.choices button:hover {
+  background: var(--hover);
+  border-color: #444;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+.choices small {
+  display: block;
+  color: var(--muted);
+}
+.adapter form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+dialog pre {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg);
+  font: 12.5px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+dialog .diff {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+}
+dialog .diff dt {
+  color: var(--muted);
+}
+dialog .diff dd {
+  font-family: var(--mono);
+}
+#cache td:nth-child(1),
+#cache td:nth-child(3) {
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .res {
+    grid-template-columns: 30px 1fr 92px;
+  }
+  .res .track,
+  .res > :nth-child(5),
+  .res > :nth-child(6),
+  .res > :nth-child(7),
+  .res > :nth-child(8) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    height: auto;
+  }
+  .compare {
+    display: block;
+  }
+  .pick {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .res {
+    padding: 10px 14px;
+  }
+}
